@@ -1,4 +1,7 @@
 -- Linting
+---@module 'lazy'
+---@type LazySpec
+return {
 
 ---@module 'lazy'
 ---@type LazySpec
