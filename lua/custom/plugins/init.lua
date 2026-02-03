@@ -14,3 +14,12 @@ return {
 
 ---@module 'lazy'
 ---@type LazySpec
+return {
+  -- vim.api.nvim_create_autocmd('BufRead,BufNewFile', {
+  --   desc = 'Add lsp recognition for tfvars files',
+  --   pattern = { '*.tfvars', '*.auto.tfvars' },
+  --   callback = function()
+  --     vim.bo.filetype = 'terraform'
+  --   end,
+  -- }),
+}
