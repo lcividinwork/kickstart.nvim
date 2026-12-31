@@ -2,6 +2,17 @@
 ---@module 'lazy'
 ---@type LazySpec
 return {
+<<<<<<< HEAD
+=======
+  'mfussenegger/nvim-lint',
+  event = { 'BufReadPre', 'BufNewFile' },
+  config = function()
+    local lint = require 'lint'
+    lint.linters_by_ft = {
+      markdown = { 'markdownlint' },
+      yaml = { 'yamllint' }, -- Make sure to install `markdownlint` via mason / npm
+    }
+>>>>>>> 0b4a4ee (fix: update init.lua)
 
 ---@module 'lazy'
 ---@type LazySpec
