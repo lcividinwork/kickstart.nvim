@@ -608,7 +608,11 @@ require('lazy').setup({
         bashls = {},
         dockerls = {},
         vimls = {},
-        yamlls = {},
+        yamlls = {
+          format = {
+            enable = false,
+          },
+        },
         html = {},
         jsonls = {},
         -- pyright = {},
@@ -734,12 +738,18 @@ require('lazy').setup({
       end,
       formatters_by_ft = {
         lua = { 'stylua' },
-        -- Conform can also run multiple formatters sequentially
-        -- python = { "isort", "black" },
-        --
-        -- You can use 'stop_after_first' to run the first available formatter from the list
-        -- javascript = { "prettierd", "prettier", stop_after_first = true },
+        yaml = { 'yamlfmt' },
       },
+      formatters = {
+        yamlfmt = {
+          prepend_args = { '-formatter', 'drop_merge_tag=true' },
+        },
+      },
+      -- Conform can also run multiple formatters sequentially
+      -- python = { "isort", "black" },
+      --
+      -- You can use 'stop_after_first' to run the first available formatter from the list
+      -- javascript = { "prettierd", "prettier", stop_after_first = true },
     },
   },
 
@@ -912,9 +922,7 @@ require('lazy').setup({
       require('nvim-treesitter').install(filetypes)
       vim.api.nvim_create_autocmd('FileType', {
         pattern = filetypes,
-        callback = function()
-          vim.treesitter.start()
-        end,
+        callback = function() vim.treesitter.start() end,
       })
     end,
   },
